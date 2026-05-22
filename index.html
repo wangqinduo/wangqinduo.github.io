@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>产品防伪查询</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft Yahei", sans-serif;
+        }
+        body {
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .title {
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .info-box {
+            background: #eee;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+        .tip {
+            color: #c00;
+            font-size: 18px;
+            text-align: center;
+            line-height: 1.6;
+        }
+        .code-input {
+            display: block;
+            margin: 10px auto;
+            padding: 8px 12px;
+            font-size: 20px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+        }
+        .result-title {
+            font-size: 20px;
+            color: #333;
+            margin: 15px 0 10px;
+        }
+        .result-content {
+            font-size: 18px;
+            color: #444;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="title">厚声产品防伪查询系统</div>
+
+        <div class="info-box">
+            <div class="tip">请输入产品卷轴上的唯一码<br>RC开头14位编码</div>
+            <input type="text" class="code-input" id="codeInput" readonly>
+        </div>
+
+        <div>
+            <div class="result-title">查询结果:</div>
+            <div class="result-content" id="resultText"></div>
+        </div>
+    </div>
+
+    <script>
+        // 从URL里读取二维码带的参数（核心逻辑）
+        const urlParams = new URLSearchParams(window.location.search);
+        const queryCode = urlParams.get('code');
+
+        // 产品信息库（这里可以自己加更多产品）
+        const productData = {
+            "RC426013017OPR": {
+                batch: "105239189",
+                spec: "0805",
+                resistance: "1.5K",
+                precision: "1",
+                power: "1/8W",
+                boxNo: "4601300014-127B",
+                brand: "UNI-ROYAL"
+            },
+            // 你可以在这里加更多产品，格式：
+            // "新的唯一码": {batch:"批次号", spec:"规格", ...}
+        };
+
+        // 页面加载时自动填充
+        if (queryCode && productData[queryCode]) {
+            document.getElementById('codeInput').value = queryCode;
+            const data = productData[queryCode];
+            document.getElementById('resultText').innerHTML = `
+                正品码对应产品相关信息=>批次：${data.batch}、规格：${data.spec}、阻值：${data.resistance}、精度：${data.precision}、功率：${data.power}、排箱单号-箱号：${data.boxNo}、品牌信息：${data.brand}
+            `;
+        } else {
+            document.getElementById('codeInput').value = "无效或未录入的编码";
+            document.getElementById('resultText').innerHTML = "未查询到对应产品信息，请核对编码或联系供应商";
+        }
+    </script>
+</body>
+</html>
